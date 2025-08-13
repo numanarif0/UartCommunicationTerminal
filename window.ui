@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkWindow" id="main_window">
+    <property name="title">STM32 Seri Terminal</property>
+    <property name="default-width">600</property>
+    <property name="default-height">500</property>
+    <child>
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <property name="margin-top">10</property>
+        <property name="margin-bottom">10</property>
+        <property name="margin-start">10</property>
+        <property name="margin-end">10</property>
+        <property name="spacing">10</property>
+        <child>
+          <object class="GtkBox">
+            <property name="orientation">horizontal</property>
+            <property name="spacing">10</property>
+            <child>
+              <object class="GtkLabel">
+                <property name="label">Port:</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkComboBoxText" id="combo_ports">
+                <property name="hexpand">true</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="button_scan_ports">
+                <property name="label">Yenile</property>
+                <property name="icon-name">view-refresh-symbolic</property> </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="button_connect">
+                <property name="label">Bağlan</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkScrolledWindow">
+            <property name="hexpand">true</property>
+            <property name="vexpand">true</property>
+            <property name="hscrollbar-policy">automatic</property>
+            <property name="vscrollbar-policy">automatic</property>
+            <child>
+              <object class="GtkTextView" id="log_view">
+                <property name="editable">false</property>
+                <property name="monospace">true</property>
+                <property name="wrap-mode">word-char</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkEntry" id="entry_command">
+            <property name="placeholder-text">Gönderilecek komutu yazıp Enter'a basın...</property>
+            <property name="hexpand">true</property>
+          </object>
+        </child>
+        <child>
+            <object class="GtkStatusbar" id="statusbar"/>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>
