@@ -1,85 +1,49 @@
-<div align="center">
-
 # UART Communication Terminal
 
-**Windows için Seri Port (UART) Haberleşme Terminali**
+**A serial port terminal for microcontrollers such as STM32.** A GTKmm desktop application for Windows with a serial layer written directly on the Win32 API.
 
-STM32 gibi mikrodenetleyicilerle seri port üzerinden haberleşmek için geliştirilmiş, GTKmm tabanlı masaüstü uygulaması.
-
-</div>
-
----
-
-## Hakkında
-
-UART Communication Terminal, bir bilgisayarın seri (COM) portları üzerinden mikrodenetleyiciler ve diğer cihazlarla iki yönlü veri alışverişi yapmayı sağlayan grafik arayüzlü bir terminal uygulamasıdır. Kullanılabilir portları tarar, seçilen porta bağlanır, gelen veriyi canlı olarak gösterir ve kullanıcının gönderdiği komutları cihaza iletir.
-
-Seri haberleşme katmanı doğrudan Windows API (Win32) üzerine kurulmuştur ve 8 veri biti, parity yok, 1 stop biti (8N1) yapılandırmasıyla çalışır.
+![C++17](https://img.shields.io/badge/C++17-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![GTKmm](https://img.shields.io/badge/GTKmm%204-4A86CF?style=flat-square&logo=gtk&logoColor=white)
+![Windows](https://img.shields.io/badge/Win32%20API-0078D6?style=flat-square&logo=windows&logoColor=white)
 
 ---
 
-## Özellikler
+## Features
 
-- **Port tarama** — Sistemdeki kullanılabilir COM portlarını otomatik olarak listeler.
-- **Bağlan / kes** — Seçilen porta istenen baud hızında bağlanır.
-- **Komut gönderme** — Giriş alanına yazılan komutları seri port üzerinden iletir.
-- **Canlı kayıt** — Gelen veriler gerçek zamanlı olarak günlük (log) penceresinde görüntülenir.
-- **Durum çubuğu** — Bağlantı durumunu ve geri bildirimleri gösterir.
+- **Port scan:** lists the available COM ports
+- **Connect / disconnect** to the selected port at 115200 baud, 8N1
+- **Win32 serial class** (`serial.hpp/.cpp`) with open, configure, read, write and close, built on `CreateFile`, `DCB`, `SetCommState` and `COMMTIMEOUTS`
+- **GTK interface** with a port list, command field, log view and status bar defined in `window.ui`
 
----
+> **Status:** port scanning and connection management work. Routing the command field and the log view through the serial class is the next step.
 
-## Teknoloji Yığını
+## Tech stack
 
-- **Dil:** C++17
-- **Arayüz:** [GTKmm 4.0](https://gtkmm.org/)
-- **Seri haberleşme:** Windows API (Win32 `CreateFile`, `DCB`, `SetCommState`, `CommTimeouts`)
-- **Eşzamanlılık:** `std::thread`, `std::mutex`
-- **Derleme:** Makefile (g++)
+- **Language:** C++17
+- **GUI:** [GTKmm 4.0](https://gtkmm.org/)
+- **Serial I/O:** Win32 API
+- **Build:** Makefile (g++)
 
-> **Not:** Seri haberleşme katmanı Win32 API kullandığından uygulama **Windows** içindir (örneğin MSYS2 / MinGW ortamı).
-
----
-
-## Proje Yapısı
+## Project structure
 
 ```
 UartCommunicationTerminal/
-├── main.cpp            # Uygulama giriş noktası (GTKmm Application)
-├── MainWindow.hpp/.cpp # Arayüz mantığı: port tarama, bağlantı, log
-├── serial.hpp/.cpp     # Win32 tabanlı seri port sınıfı
-├── window.ui           # GTK arayüz tanımı
-└── makefile            # Derleme yapılandırması
+├── main.cpp            # Application entry point
+├── MainWindow.hpp/.cpp # UI logic: port scan, connection, status
+├── serial.hpp/.cpp     # Win32 serial port class
+├── window.ui           # GTK UI definition
+└── makefile            # Build configuration
 ```
 
----
+## Build and run
 
-## Kurulum ve Çalıştırma
-
-### Gereksinimler
-- Windows üzerinde MSYS2 / MinGW (g++) ortamı
-- GTKmm 4.0 (`pkg-config` ile bulunabilir olmalı)
-- `make`
-
-### Derleme
+**Requirements:** MSYS2 / MinGW (g++) on Windows, GTKmm 4.0 (discoverable with `pkg-config`) and `make`.
 
 ```bash
 make
-```
-
-Bu komut `arayuz_app.exe` dosyasını üretir.
-
-### Çalıştırma
-
-```bash
 ./arayuz_app.exe
 ```
 
-Uygulama açıldığında **portları tara**, listeden bir COM portu seç, **bağlan** ve komut girişinden cihazına veri gönder.
-
 ---
 
-## İletişim
-
-- **E-posta:** numanarifdeniz@gmail.com
-- **GitHub:** [github.com/numanarif0](https://github.com/numanarif0)
-- **LinkedIn:** [linkedin.com/in/numanarifdeniz](https://linkedin.com/in/numanarifdeniz)
+<sub>Developed by [Numan Arif Deniz](https://github.com/numanarif0) during an embedded software internship.</sub>
